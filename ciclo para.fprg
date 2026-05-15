@@ -1,0 +1,27 @@
+<?xml version="1.0"?>
+<flowgorithm fileversion="4.2">
+    <attributes>
+        <attribute name="name" value="ciclo para"/>
+        <attribute name="authors" value="danya"/>
+        <attribute name="about" value=""/>
+        <attribute name="saved" value="2026-05-14 07:28:40 p.&#8239;m."/>
+        <attribute name="created" value="ZGFueWE7UklTRUxMVkFMRU5USU5BOzIwMjYtMDUtMTQ7MDc6MDc6MDIgcC7igK9tLjsxMTMzMw=="/>
+        <attribute name="edited" value="ZGFueWE7UklTRUxMVkFMRU5USU5BOzIwMjYtMDUtMTQ7MDc6Mjg6NDAgcC7igK9tLjsxOzExNDQ2"/>
+    </attributes>
+    <function name="Main" type="None" variable="">
+        <parameters/>
+        <body>
+            <declare name="edad, i, cantidad, prom, Suma" type="Integer" array="False" size=""/>
+            <input variable="cantidad"/>
+            <assign variable="edad" expression="0"/>
+            <assign variable="suma" expression="0"/>
+            <for variable="i" start="1" end="cantidad" direction="inc" step="1">
+                <comment text="&quot;pido la edad &quot;"/>
+                <input variable="edad"/>
+                <assign variable="Suma" expression="Suma+Edad"/>
+            </for>
+            <assign variable="prom" expression="Suma/cantidad"/>
+            <output expression="prom" newline="True"/>
+        </body>
+    </function>
+</flowgorithm>

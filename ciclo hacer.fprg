@@ -1,0 +1,28 @@
+<?xml version="1.0"?>
+<flowgorithm fileversion="4.2">
+    <attributes>
+        <attribute name="name" value="ciclo mientras"/>
+        <attribute name="authors" value="danya"/>
+        <attribute name="about" value=""/>
+        <attribute name="saved" value="2026-05-14 07:50:28 p.&#8239;m."/>
+        <attribute name="created" value="ZGFueWE7UklTRUxMVkFMRU5USU5BOzIwMjYtMDUtMTQ7MDc6Mjg6NTIgcC7igK9tLjsxMTM0MQ=="/>
+        <attribute name="edited" value="ZGFueWE7UklTRUxMVkFMRU5USU5BOzIwMjYtMDUtMTQ7MDc6NTA6MjggcC7igK9tLjszOzExNDQ5"/>
+    </attributes>
+    <function name="Main" type="None" variable="">
+        <parameters/>
+        <body>
+            <declare name="edad, i, cantidad, suma, prom" type="Integer" array="False" size=""/>
+            <input variable="cantidad"/>
+            <assign variable="i" expression="0"/>
+            <assign variable="suma" expression="0"/>
+            <assign variable="edad" expression="0"/>
+            <do expression="i&lt;cantidad">
+                <input variable="edad"/>
+                <assign variable="suma" expression="suma+edad"/>
+                <assign variable="i" expression="i+1"/>
+            </do>
+            <assign variable="prom" expression="suma/cantidad"/>
+            <output expression="prom" newline="True"/>
+        </body>
+    </function>
+</flowgorithm>
