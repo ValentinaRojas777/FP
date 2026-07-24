@@ -1,0 +1,43 @@
+<?xml version="1.0"?>
+<flowgorithm fileversion="4.2">
+    <attributes>
+        <attribute name="name" value="TAREA 1"/>
+        <attribute name="authors" value="Luisa"/>
+        <attribute name="about" value=""/>
+        <attribute name="saved" value="2026-04-23 07:10:57 p.&#8239;m."/>
+        <attribute name="created" value="THVpc2E7TFVJU0EyMDA1OzIwMjYtMDQtMjM7MDY6NDc6MDYgcC7igK9tLjsxMDc3Mg=="/>
+        <attribute name="edited" value="THVpc2E7TFVJU0EyMDA1OzIwMjYtMDQtMjM7MDc6MTA6NTcgcC7igK9tLjsxOzEwODc3"/>
+    </attributes>
+    <function name="Main" type="None" variable="">
+        <parameters/>
+        <body>
+            <declare name="N1, N2, N3, Mayor" type="Integer" array="False" size=""/>
+            <input variable="N1"/>
+            <input variable="N2"/>
+            <input variable="N3"/>
+            <if expression="N1&gt;N2">
+                <then>
+                    <if expression="N1&gt;N3">
+                        <then>
+                            <assign variable="Mayor" expression="N1"/>
+                        </then>
+                        <else>
+                            <assign variable="Mayor" expression="N3"/>
+                        </else>
+                    </if>
+                </then>
+                <else>
+                    <if expression="N1&gt;N2">
+                        <then>
+                            <assign variable="Mayor" expression="N2"/>
+                        </then>
+                        <else>
+                            <assign variable="Mayor" expression="N3"/>
+                        </else>
+                    </if>
+                </else>
+            </if>
+            <output expression="Mayor" newline="True"/>
+        </body>
+    </function>
+</flowgorithm>
