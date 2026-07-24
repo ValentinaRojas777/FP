@@ -1,0 +1,160 @@
+<?xml version="1.0"?>
+<flowgorithm fileversion="4.2">
+    <attributes>
+        <attribute name="name" value="recursividad"/>
+        <attribute name="authors" value="ESTUDIANTE"/>
+        <attribute name="about" value=""/>
+        <attribute name="saved" value="2026-07-02 06:57:24 p.&#8239;m."/>
+        <attribute name="created" value="RVNUVURJQU5URTtFUS0wNjsyMDI2LTA2LTI1OzA3OjA2OjU1IHBtOzI0MDk="/>
+        <attribute name="edited" value="RVNUVURJQU5URTtFUS0wNjsyMDI2LTA2LTI1OzEwOjA1OjI5IHBtOzE7MjUxMQ=="/>
+        <attribute name="edited" value="ZGFueWE7UklTRUxMVkFMRU5USU5BOzIwMjYtMDctMDI7MDY6NTc6MjQgcC7igK9tLjsxOzExNDQ4"/>
+    </attributes>
+    <function name="Main" type="None" variable="">
+        <parameters/>
+        <body>
+            <call expression="menu()"/>
+        </body>
+    </function>
+    <function name="arbol" type="None" variable="">
+        <parameters>
+            <parameter name="nivel" type="Integer" array="False"/>
+            <parameter name="longitud" type="Integer" array="False"/>
+        </parameters>
+        <body>
+            <if expression="nivel&gt;0">
+                <then>
+                    <forward expression="longitud" pen="down"/>
+                    <turn expression="45" rotate="left"/>
+                    <call expression="arbol(nivel-1,longitud*0.75)"/>
+                    <turn expression="90" rotate="right"/>
+                    <call expression="arbol(nivel-1,longitud*0.75)"/>
+                    <turn expression="45" rotate="left"/>
+                    <forward expression="-longitud" pen="down"/>
+                    <call expression="arbol(nivel-1,longitud*2)"/>
+                </then>
+                <else/>
+            </if>
+        </body>
+    </function>
+    <function name="factorial" type="Integer" variable="facto">
+        <parameters>
+            <parameter name="numero" type="Integer" array="False"/>
+        </parameters>
+        <body>
+            <declare name="facto" type="Integer" array="False" size=""/>
+            <if expression="numero==1">
+                <then>
+                    <assign variable="facto" expression="1"/>
+                </then>
+                <else>
+                    <assign variable="facto" expression="numero*factorial(numero-1)"/>
+                </else>
+            </if>
+        </body>
+    </function>
+    <function name="fibonacci" type="Integer" variable="suma">
+        <parameters>
+            <parameter name="numero" type="Integer" array="False"/>
+        </parameters>
+        <body>
+            <declare name="suma" type="Integer" array="False" size=""/>
+            <if expression="numero==0">
+                <then>
+                    <assign variable="suma" expression="0"/>
+                </then>
+                <else>
+                    <if expression="numero==1">
+                        <then>
+                            <assign variable="suma" expression="1"/>
+                        </then>
+                        <else>
+                            <assign variable="suma" expression="fibonacci(numero-1)+fibonacci(numero-2)"/>
+                        </else>
+                    </if>
+                </else>
+            </if>
+        </body>
+    </function>
+    <function name="menu" type="None" variable="">
+        <parameters/>
+        <body>
+            <declare name="opcion, i" type="Integer" array="False" size=""/>
+            <declare name="continuar" type="Boolean" array="False" size=""/>
+            <declare name="numero" type="Integer" array="False" size=""/>
+            <declare name="nivel, longitud" type="Integer" array="False" size=""/>
+            <assign variable="continuar" expression="true"/>
+            <while expression="continuar">
+                <output expression="&quot;====MENU RECURCIVIDAD====&quot;" newline="True"/>
+                <output expression="&quot;1. SUMAR HASTA N NUMEROS&quot;" newline="True"/>
+                <output expression="&quot;2. FACTORIAL&quot;" newline="True"/>
+                <output expression="&quot;3. FIBONNACI&quot;" newline="True"/>
+                <output expression="&quot;4. ARBOL&quot;" newline="True"/>
+                <output expression="&quot;9.SALIR&quot;" newline="True"/>
+                <input variable="opcion"/>
+                <if expression="opcion==9">
+                    <then>
+                        <assign variable="continuar" expression="false"/>
+                    </then>
+                    <else>
+                        <if expression="opcion==1">
+                            <then>
+                                <output expression="&quot;digite el valor de numero&quot;" newline="False"/>
+                                <input variable="numero"/>
+                                <output expression="&quot;LA SUMA DE 1 HASTA&quot;&amp; NUMERO &amp; &quot;es&quot; &amp; sumaNnumeros(Numero)" newline="True"/>
+                            </then>
+                            <else>
+                                <if expression="opcion==2">
+                                    <then>
+                                        <output expression="&quot;digite el valor del numero&quot;" newline="True"/>
+                                        <input variable="numero"/>
+                                        <output expression="&quot;el factorial de 1 hasta&quot;&amp;numero&amp;&quot;es&quot;&amp;factorial(numero)" newline="True"/>
+                                    </then>
+                                    <else>
+                                        <if expression="opcion==3">
+                                            <then>
+                                                <output expression="&quot;DIGITE EL VALOR DEL NUMERO&quot;" newline="False"/>
+                                                <input variable="Numero"/>
+                                                <for variable="i" start="1" end="Numero" direction="inc" step="1">
+                                                    <output expression="Fibonacci(i)&amp;&quot;-&quot;" newline="False"/>
+                                                </for>
+                                                <output expression="&quot;&quot;" newline="True"/>
+                                            </then>
+                                            <else>
+                                                <if expression="opcion==4">
+                                                    <then>
+                                                        <output expression="&quot;DIGITE EL VALOR PARA LOS DIFERENTES NIVELES DEL ARBOL&quot;" newline="True"/>
+                                                        <input variable="nivel"/>
+                                                        <output expression="&quot;DIGITE EL VALOR PARA LA LONGITUD DE LAS RAMAS&quot;" newline="True"/>
+                                                        <input variable="longitud"/>
+                                                        <call expression="arbol(nivel,longitud)"/>
+                                                    </then>
+                                                    <else/>
+                                                </if>
+                                            </else>
+                                        </if>
+                                    </else>
+                                </if>
+                            </else>
+                        </if>
+                    </else>
+                </if>
+            </while>
+        </body>
+    </function>
+    <function name="sumaN" type="Integer" variable="numero">
+        <parameters>
+            <parameter name="numero" type="Integer" array="False"/>
+        </parameters>
+        <body>
+            <declare name="suma" type="Integer" array="False" size=""/>
+            <if expression="numero=1">
+                <then>
+                    <assign variable="suma" expression="1"/>
+                </then>
+                <else>
+                    <assign variable="suma" expression="numero+sumaNnumeros(numero-1)"/>
+                </else>
+            </if>
+        </body>
+    </function>
+</flowgorithm>

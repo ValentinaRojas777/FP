@@ -1,0 +1,58 @@
+<?xml version="1.0"?>
+<flowgorithm fileversion="4.2">
+    <attributes>
+        <attribute name="name" value="nombres en orden"/>
+        <attribute name="authors" value="danya"/>
+        <attribute name="about" value=""/>
+        <attribute name="saved" value="2026-07-04 01:18:46 p.&#8239;m."/>
+        <attribute name="created" value="ZGFueWE7UklTRUxMVkFMRU5USU5BOzIwMjYtMDctMDI7MDk6MDk6MDkgcC7igK9tLjsxMTM0Mw=="/>
+        <attribute name="edited" value="ZGFueWE7UklTRUxMVkFMRU5USU5BOzIwMjYtMDctMDQ7MDE6MTg6NDYgcC7igK9tLjsxOzExNDQ2"/>
+    </attributes>
+    <function name="Main" type="None" variable="">
+        <parameters/>
+        <body>
+            <declare name="texto, letra" type="Integer" array="False" size=""/>
+            <declare name="cantidad, i" type="Integer" array="False" size=""/>
+            <declare name="bandera" type="Boolean" array="False" size=""/>
+            <input variable="texto"/>
+            <input variable="letra"/>
+            <call expression="estaenstrean(texto,letra)"/>
+        </body>
+    </function>
+    <function name="estaenstrean" type="String" variable="bandera">
+        <parameters>
+            <parameter name="texto" type="Integer" array="False"/>
+            <parameter name="letra" type="Integer" array="False"/>
+        </parameters>
+        <body>
+            <declare name="i" type="Integer" array="False" size=""/>
+            <declare name="bandera" type="Boolean" array="False" size=""/>
+            <assign variable="bandera" expression="false"/>
+            <assign variable="i" expression="0"/>
+            <output expression="len(texto)" newline="True"/>
+            <while expression="i&lt;len(texto)">
+                <output expression="i" newline="True"/>
+                <if expression="char(texto,i-1)==letra">
+                    <then>
+                        <output expression="letra" newline="True"/>
+                        <output expression="i" newline="True"/>
+                        <output expression="1&amp;&quot;-&quot;&amp;char(texto,i)&amp;&quot;-&quot;&amp;letra" newline="True"/>
+                    </then>
+                    <else/>
+                </if>
+            </while>
+        </body>
+    </function>
+    <function name="estaenunstrean" type="Boolean" variable="">
+        <parameters/>
+        <body>
+            <declare name="palabra, letra, texto" type="String" array="False" size=""/>
+            <declare name="cantidad, i" type="Integer" array="False" size=""/>
+            <declare name="bandera" type="Boolean" array="False" size=""/>
+            <input variable="palabra"/>
+            <input variable="letra"/>
+            <call expression="estaenstrean(palabra,letra)"/>
+            <output expression="len(texto)" newline="True"/>
+        </body>
+    </function>
+</flowgorithm>

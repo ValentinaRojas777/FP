@@ -1,0 +1,24 @@
+<?xml version="1.0"?>
+<flowgorithm fileversion="4.2">
+    <attributes>
+        <attribute name="name" value="palabrasingles"/>
+        <attribute name="authors" value="danya"/>
+        <attribute name="about" value=""/>
+        <attribute name="saved" value="2026-07-09 07:33:02 p.&#8239;m."/>
+        <attribute name="created" value="ZGFueWE7UklTRUxMVkFMRU5USU5BOzIwMjYtMDctMDk7MDY6Mzk6MDggcC7igK9tLjsxMTM0OQ=="/>
+        <attribute name="edited" value="ZGFueWE7UklTRUxMVkFMRU5USU5BOzIwMjYtMDctMDk7MDc6MzM6MDIgcC7igK9tLjsxOzExNDQ2"/>
+    </attributes>
+    <function name="Main" type="None" variable="">
+        <parameters/>
+        <body>
+            <declare name="linea, nombredearchivo" type="String" array="False" size=""/>
+            <declare name="i" type="Integer" array="False" size=""/>
+            <assign variable="nombredearchivo" expression="&quot;palabrasingles.txt&quot;"/>
+            <open expression="nombredearchivo" mode="read"/>
+            <while expression="!EOF()">
+                <read variable="linea"/>
+                <output expression="linea" newline="True"/>
+            </while>
+        </body>
+    </function>
+</flowgorithm>

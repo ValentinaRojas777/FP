@@ -1,0 +1,48 @@
+<?xml version="1.0"?>
+<flowgorithm fileversion="4.2">
+    <attributes>
+        <attribute name="name" value="Ordenamiento Burbuja"/>
+        <attribute name="authors" value="User"/>
+        <attribute name="about" value=""/>
+        <attribute name="saved" value="2026-06-04 02:56:41 p.&#160;m."/>
+        <attribute name="created" value="VXNlcjtERVNLVE9QLVRIM0QySDc7MjAyNi0wNi0wNDsxMjo1NTo0MSBwLsKgbS47MzA0OA=="/>
+        <attribute name="edited" value="VXNlcjtERVNLVE9QLVRIM0QySDc7MjAyNi0wNi0wNDswMjoxMTo1NSBwLsKgbS47MjtFU1RVRElBTlRFO0VRLTM2OzIwMjUtMTEtMDY7MDc6MzA6NTAgcG07T3JkZW5hbWllbnRvIEluc2VyY2Npw7NuLmZwcmc7ODYwMA=="/>
+        <attribute name="edited" value="VXNlcjtERVNLVE9QLVRIM0QySDc7MjAyNi0wNi0wNDswMjo1Njo0MSBwLsKgbS47MTszMTU2"/>
+    </attributes>
+    <function name="Main" type="None" variable="">
+        <parameters/>
+        <body>
+            <declare name="I, J, Temp, Tama&#241;o" type="Integer" array="False" size=""/>
+            <input variable="Tama&#241;o"/>
+            <declare name="Vector" type="Integer" array="True" size="Tama&#241;o"/>
+            <call expression="CrearVector(Vector, Tama&#241;o)"/>
+            <for variable="I" start="0" end="Tama&#241;o-2" direction="inc" step="1">
+                <for variable="J" start="0" end="Tama&#241;o-I-2" direction="inc" step="1">
+                    <if expression="Vector[J] &gt; Vector[J+1]">
+                        <then>
+                            <assign variable="Temp" expression="Vector[J]"/>
+                            <assign variable="Vector[J]" expression="Vector[J+1]"/>
+                            <assign variable="Vector[J+1]" expression="Temp"/>
+                        </then>
+                        <else/>
+                    </if>
+                </for>
+            </for>
+            <for variable="I" start="0" end="Tama&#241;o-1" direction="inc" step="1">
+                <output expression="Vector[I]" newline="True"/>
+            </for>
+        </body>
+    </function>
+    <function name="CrearVector" type="None" variable="">
+        <parameters>
+            <parameter name="Vector" type="Integer" array="True"/>
+            <parameter name="Tama&#241;o" type="Integer" array="False"/>
+        </parameters>
+        <body>
+            <declare name="I" type="Integer" array="False" size=""/>
+            <for variable="I" start="0" end="Tama&#241;o-1" direction="inc" step="1">
+                <input variable="Vector[I]"/>
+            </for>
+        </body>
+    </function>
+</flowgorithm>
